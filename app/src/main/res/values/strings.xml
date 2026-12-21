@@ -1,0 +1,45 @@
+<resources>
+    <string name="app_name">CalorieLens</string>
+
+    <!-- Auth screen -->
+    <string name="auth_hero_desc">Mediterranean salmon and quinoa bowl photographed from above</string>
+    <string name="auth_sample_meal">Salmon Quinoa Bowl</string>
+    <string name="auth_sample_macros">640 kcal • 42g P • 54g C • 27g F</string>
+    <string name="auth_headline">Snap your plate.\nKnow every calorie.</string>
+    <string name="auth_subtitle">CalorieLens uses Gemini AI vision to identify foods, estimate portions, and calculate accurate macros in seconds.</string>
+    <string name="auth_feature_1_title">Instant photo detection</string>
+    <string name="auth_feature_1_desc">Capture a meal or pick from your gallery—no tedious manual searching.</string>
+    <string name="auth_feature_2_title">Ingredient-level accuracy</string>
+    <string name="auth_feature_2_desc">Breaks down sauces, oils, proteins, and portions with confidence scores.</string>
+    <string name="auth_feature_3_title">Synced nutrition diary</string>
+    <string name="auth_feature_3_desc">Your daily calorie ring, trends, and goals stay backed up securely.</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+
+    <!-- Dashboard -->
+    <string name="cd_previous_day">Previous day</string>
+    <string name="cd_next_day">Next day</string>
+    <string name="cd_empty_plate">Minimalist ceramic plate waiting for your meal photo</string>
+    <string name="dashboard_scan_banner_title">Ready to log a meal?</string>
+    <string name="dashboard_scan_banner_sub">Snap a photo for instant AI calorie analysis</string>
+    <string name="empty_meals_tip">Take a quick photo of your plate and Gemini AI will break down calories, protein, carbs, and fats automatically.</string>
+    <string name="scan_first_meal">Scan a meal</string>
+
+    <!-- Scan screen -->
+    <string name="scan_title">Scan meal</string>
+    <string name="cd_scan_frame">Meal photography frame</string>
+    <string name="scan_overlay_hint">Center your plate in bright light</string>
+    <string name="scan_hint_label">Optional meal note</string>
+    <string name="scan_hint_placeholder">e.g. cooked in olive oil, half portion, oat milk</string>
+    <string name="take_photo">Take photo</string>
+    <string name="choose_gallery">Gallery</string>
+    <string name="try_sample_title">Try a sample meal</string>
+    <string name="try_sample_desc">Run real Gemini AI analysis on a salmon quinoa bowl</string>
+    <string name="accuracy_tips_title">Tips for highest accuracy</string>
+    <string name="accuracy_tips_body">Photograph directly above the plate so portion sizes and hidden toppings are clearly visible. Add a short note if sauces, oils, or sugar-free swaps aren’t obvious.</string>
+
+    <!-- History & Goals -->
+    <string name="history_title">Nutrition history</string>
+    <string name="history_subtitle">Your 7-day calorie balance and logged meal trends</string>
+    <string name="goals_title">Goals &amp; profile</string>
+</resources>

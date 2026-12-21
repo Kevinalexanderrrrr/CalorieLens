@@ -1,0 +1,6 @@
+{
+  "name": "CalorieLens",
+  "description": "Snap a photo of any meal to accurately detect calories, portions, and macronutrients using Gemini AI, and track your daily nutrition log.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

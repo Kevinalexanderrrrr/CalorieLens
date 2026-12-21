@@ -1,0 +1,176 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User nutrition goals and profile metadata.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name shown in the dashboard greeting."
+        },
+        "dailyCalorieGoal": {
+          "type": "integer",
+          "description": "Target daily calorie intake (kcal)."
+        },
+        "proteinGoalG": {
+          "type": "integer",
+          "description": "Target daily protein intake in grams."
+        },
+        "carbsGoalG": {
+          "type": "integer",
+          "description": "Target daily carbohydrate intake in grams."
+        },
+        "fatGoalG": {
+          "type": "integer",
+          "description": "Target daily fat intake in grams."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (clients must submit FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (clients must submit FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "dailyCalorieGoal",
+        "proteinGoalG",
+        "carbsGoalG",
+        "fatGoalG",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MealLog": {
+      "title": "MealLog",
+      "description": "A photographed meal analyzed by Gemini AI and logged by the user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the meal owner."
+        },
+        "name": {
+          "type": "string",
+          "description": "Short descriptive name of the meal."
+        },
+        "mealType": {
+          "type": "string",
+          "enum": ["breakfast", "lunch", "dinner", "snack"],
+          "description": "Meal category."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Local calendar date key in YYYY-MM-DD format."
+        },
+        "servingSize": {
+          "type": "string",
+          "description": "Human-readable estimated serving size."
+        },
+        "portionMultiplier": {
+          "type": "number",
+          "description": "Portion multiplier applied to base nutritional values."
+        },
+        "calories": {
+          "type": "integer",
+          "description": "Estimated total energy in kcal."
+        },
+        "proteinG": {
+          "type": "number",
+          "description": "Protein in grams."
+        },
+        "carbsG": {
+          "type": "number",
+          "description": "Carbohydrates in grams."
+        },
+        "fatG": {
+          "type": "number",
+          "description": "Total fat in grams."
+        },
+        "fiberG": {
+          "type": "number",
+          "description": "Dietary fiber in grams."
+        },
+        "sugarG": {
+          "type": "number",
+          "description": "Sugar in grams."
+        },
+        "sodiumMg": {
+          "type": "integer",
+          "description": "Sodium in milligrams."
+        },
+        "healthScore": {
+          "type": "integer",
+          "description": "Nutritional balance score from 1 to 10."
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["high", "medium", "low"],
+          "description": "Gemini AI visual estimation confidence."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Brief dietary insight or portion note."
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of up to 20 detected food components with individual macros."
+        },
+        "localImageName": {
+          "type": "string",
+          "description": "Optional filename for device-local cached meal photo thumbnail."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp (clients must submit FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update server timestamp (clients must submit FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "mealType",
+        "dateKey",
+        "servingSize",
+        "portionMultiplier",
+        "calories",
+        "proteinG",
+        "carbsG",
+        "fatG",
+        "fiberG",
+        "sugarG",
+        "sodiumMg",
+        "healthScore",
+        "confidence",
+        "items",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User nutrition profile and daily macro goals owned strictly by userId."
+    },
+    "/users/{userId}/meals/{mealId}": {
+      "schema": { "$ref": "#/entities/MealLog" },
+      "description": "Logged food entries and Gemini AI calorie breakdowns scoped strictly to userId."
+    }
+  }
+}
