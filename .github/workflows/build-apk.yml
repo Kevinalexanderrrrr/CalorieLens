@@ -71,6 +71,21 @@ jobs:
           fi
           keytool -list -v -keystore debug.keystore -alias androiddebugkey -storepass android -keypass android | grep -E "SHA1:|SHA256:" || true
 
+      - name: Restore google-services.json
+        env:
+          GOOGLE_SERVICES_JSON_SECRET: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON_SECRET" ]; then
+            mkdir -p app
+            printf '%s\n' "$GOOGLE_SERVICES_JSON_SECRET" > app/google-services.json
+            echo "Restored app/google-services.json from GitHub secret."
+          elif [ -f app/google-services.json ]; then
+            echo "Using app/google-services.json from repository."
+          else
+            echo "::error::app/google-services.json tidak ditemukan. Tambahkan secret GOOGLE_SERVICES_JSON di Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
